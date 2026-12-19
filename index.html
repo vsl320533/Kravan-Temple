@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ប្រាសាទក្រវ៉ាន់ - Prasat Kravan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Kantumruy Pro', sans-serif;
+      background: linear-gradient(135deg, #1b1714, #2c241d);
+      color: #f5efe6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: #241e19;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    /* ផ្នែករូបភាពខាងលើ */
+    .image-box {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      overflow: hidden;
+      background: #14110e;
+    }
+
+    .image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.5s ease;
+    }
+
+    .badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(20, 16, 12, 0.78);
+      color: #f3c969;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ផ្នែកអត្ថបទរំកិលឡើងពីក្រោមទៅលើ */
+    .text-viewport {
+      position: relative;
+      height: 290px;
+      overflow: hidden;
+      padding: 0 20px;
+      background: #1e1915;
+    }
+
+    .text-viewport::before,
+    .text-viewport::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 40px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .text-viewport::before {
+      top: 0;
+      background: linear-gradient(to bottom, #1e1915, transparent);
+    }
+
+    .text-viewport::after {
+      bottom: 0;
+      background: linear-gradient(to top, #1e1915, transparent);
+    }
+
+    .scroll-content {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 100%;
+      animation: slideUp 32s linear infinite;
+      line-height: 1.85;
+      font-size: 0.96rem;
+    }
+
+    .scroll-content.paused {
+      animation-play-state: paused;
+    }
+
+    .scroll-content h2 {
+      color: #f3c969;
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .scroll-content h3 {
+      color: #e6b978;
+      font-size: 1rem;
+      margin: 16px 0 6px;
+    }
+
+    .scroll-content p {
+      margin-bottom: 10px;
+      color: #e8dfd3;
+      text-align: justify;
+    }
+
+    @keyframes slideUp {
+      0% {
+        transform: translateY(0);
+      }
+      100% {
+        transform: translateY(calc(-100% - 290px));
+      }
+    }
+
+    /* ប៊ូតុងបញ្ជា */
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      padding: 12px 16px;
+      background: #241e19;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 8px;
+    }
+
+    button {
+      padding: 9px 10px;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Kantumruy Pro', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #3a3027;
+      color: #f5efe6;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background: #4e4034;
+    }
+
+    button.primary {
+      background: #d4a441;
+      color: #1b1714;
+    }
+
+    button.primary:hover {
+      background: #e5b755;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- រូបភាពខាងលើ -->
+    <div class="image-box">
+      <img id="templeImage" src="images/kravan_temple-1.jpg" alt="ប្រាសាទក្រវ៉ាន់">
+      <div class="badge" id="imageLabel">ទិដ្ឋភាពរួម ប្រាសាទក្រវ៉ាន់</div>
+    </div>
+
+    <!-- អត្ថបទរំកិលឡើង -->
+    <div class="text-viewport" id="viewport">
+      <div class="scroll-content" id="scrollText">
+        <h2>ប្រាសាទក្រវ៉ាន់ (Prasat Kravan)</h2>
+        <p>
+          ប្រាសាទក្រវ៉ាន់ ជាប្រាសាទឥដ្ឋបុរាណដ៏ល្បីល្បាញ និងមានភាពទាក់ទាញប្លែកពីប្រាសាទដទៃនៅក្នុងឧទ្យានអង្គរ ដោយសារសិល្បៈចម្លាក់ប៉ះលើជញ្ជាំងឥដ្ឋខាងក្នុងដ៏កម្រ និងរក្សាបានភាពស្រស់ស្អាតគួរឲ្យស្ងើចសរសើរ។
+        </p>
+
+        <h3>📍 ទីតាំង</h3>
+        <p>
+          ស្ថិតនៅក្នុងឧទ្យានបុរាណវិទ្យាអង្គរ ខេត្តសៀមរាប នៅខាងកើតប្រាសាទអង្គរវត្ត និងខាងត្បូងស្រះស្រង់។ ប្រាសាទនេះបែរមុខទៅទិសខាងកើត និងមានទីធ្លាធំទូលាយព័ទ្ធជុំវិញដោយដើមឈើខៀវស្រងាត់។
+        </p>
+
+        <h3>⏳ សម័យកាល និងប្រវត្តិ</h3>
+        <p>
+          កសាងឡើងនៅឆ្នាំ ៩២១ គ.ស. ក្នុងរជ្ជកាលព្រះបាទហស៌វរ្ម័នទី១ ដោយក្រុមមន្ត្រីជាន់ខ្ពស់ និងឧទ្ទិសដល់ព្រះវិស្ណុ ក្នុងព្រហ្មញ្ញសាសនា (និកាយវៃស្ណវៈ)។
+        </p>
+
+        <h3>🏛 ស្ថាបត្យកម្ម និងចម្លាក់ពិសេស</h3>
+        <p>
+          ប្រាសាទក្រវ៉ាន់មានតួប៉មឥដ្ឋចំនួន ៥ តម្រៀបជួរគ្នាពីជើងទៅត្បូងនៅលើខឿនតែមួយ។ អ្វីដែលពិសេសបំផុតគឺចម្លាក់ប៉ះលើជញ្ជាំងឥដ្ឋខាងក្នុងតួប៉មកណ្តាល និងខាងជើង ដែលបង្ហាញពីរឿងព្រេងព្រះវិស្ណុ (ដូចជាឈុតជំហានទាំងបីរបស់ព្រះវិស្ណុ ព្រះវិស្ណុគង់លើគ្រុឌ) និងព្រះនាងលក្ស្មី។
+        </p>
+
+        <h3>🌿 ការជួសជុល និងតម្លៃបេតិកភណ្ឌ</h3>
+        <p>
+          នៅទសវត្សរ៍ឆ្នាំ ១៩៦០ សាលាបារាំងចុងបូព៌ា (EFEO) បានជួសជុល និងរៀបចំឥដ្ឋឡើងវិញយ៉ាងយកចិត្តទុកដាក់ ដោយប្រើប្រាស់ឥដ្ឋថ្មីខ្លះដែលមានអក្សរ «CA» ដើម្បីសម្គាល់។ សព្វថ្ងៃ ប្រាសាទក្រវ៉ាន់ជាគោលដៅទេសចរណ៍ និងសិក្សាស្រាវជ្រាវដ៏សំខាន់មួយ។
+        </p>
+      </div>
+    </div>
+
+    <!-- ប៊ូតុងបញ្ជា -->
+    <div class="controls">
+      <button class="primary" id="toggleBtn">ផ្អាក</button>
+      <button id="restartBtn">ចាប់ផ្តើមឡើងវិញ</button>
+      <button id="switchImgBtn">ប្តូររូបភាព</button>
+      <button id="musicBtn">🎵 ចម្រៀង</button>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="audio/audio-6.mp3" loop preload="metadata"></audio>
+
+  <script>
+    const SCROLL_DURATION = '32s';
+    const scrollText = document.getElementById('scrollText');
+    const toggleBtn = document.getElementById('toggleBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const switchImgBtn = document.getElementById('switchImgBtn');
+    const musicBtn = document.getElementById('musicBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    const templeImage = document.getElementById('templeImage');
+    const imageLabel = document.getElementById('imageLabel');
+
+    const images = [
+      { src: 'images/kravan_temple-1.jpg', label: 'ទិដ្ឋភាពរួម ប្រាសាទក្រវ៉ាន់' },
+      { src: 'images/kravan_temple-2.jpg', label: 'តួប៉មឥដ្ឋទាំង ៥ នៃប្រាសាទក្រវ៉ាន់' },
+      { src: 'images/kravan_temple-3.jpg', label: 'ចម្លាក់ព្រះវិស្ណុលើជញ្ជាំងឥដ្ឋ' },
+      { src: 'images/kravan_temple-4.jpg', label: 'ទិដ្ឋភាពខាងមុខ ប្រាសាទក្រវ៉ាន់' },
+      { src: 'images/kravan_temple-5.jpg', label: 'សិល្បៈចម្លាក់ប៉ះខាងក្នុងតួប៉ម' },
+      { src: 'images/kravan_temple-6.jpg', label: 'ជ្រុងស្ថាបត្យកម្ម ប្រាសាទក្រវ៉ាន់' },
+      { src: 'images/kravan_temple-7.jpg', label: 'សំណង់ឥដ្ឋបុរាណ ឆ្នាំ ៩២១ គ.ស.' },
+      { src: 'images/kravan_temple-8.jpg', label: 'បរិយាកាសជុំវិញ ប្រាសាទក្រវ៉ាន់' },
+      { src: 'images/kravan_temple-9.jpg', label: 'តួប៉មកណ្តាល ឧទ្ទិសដល់ព្រះវិស្ណុ' },
+      { src: 'images/kravan_temple-10.jpg', label: 'ចម្លាក់ព្រះនាងលក្ស្មី ប្រាសាទក្រវ៉ាន់' },
+      { src: 'images/kravan_temple.jpg', label: 'ទិដ្ឋភាពបន្ថែម ប្រាសាទក្រវ៉ាន់' }
+    ];
+
+    let currentImgIndex = 0;
+    let isPlayingMusic = false;
+    let slideTimer = setInterval(showNextImage, 6000);
+
+    function applyImage(index) {
+      const item = images[index];
+      templeImage.style.opacity = 0;
+      setTimeout(() => {
+        templeImage.src = item.src;
+        imageLabel.textContent = item.label;
+        templeImage.style.opacity = 1;
+      }, 250);
+    }
+
+    templeImage.addEventListener('error', () => {
+      imageLabel.textContent = 'រូបភាពមិនទាន់មានក្នុង images/';
+      templeImage.style.opacity = 1;
+    });
+
+    function showNextImage() {
+      currentImgIndex = (currentImgIndex + 1) % images.length;
+      applyImage(currentImgIndex);
+    }
+
+    switchImgBtn.addEventListener('click', () => {
+      clearInterval(slideTimer);
+      showNextImage();
+      slideTimer = setInterval(showNextImage, 6000);
+    });
+
+    toggleBtn.addEventListener('click', () => {
+      const isPaused = scrollText.classList.toggle('paused');
+      toggleBtn.textContent = isPaused ? 'បន្ត' : 'ផ្អាក';
+    });
+
+    restartBtn.addEventListener('click', () => {
+      scrollText.style.animation = 'none';
+      void scrollText.offsetWidth;
+      scrollText.style.animation = `slideUp ${SCROLL_DURATION} linear infinite`;
+      scrollText.classList.remove('paused');
+      toggleBtn.textContent = 'ផ្អាក';
+    });
+
+    musicBtn.addEventListener('click', async () => {
+      try {
+        if (!isPlayingMusic) {
+          await bgMusic.play();
+          isPlayingMusic = true;
+          musicBtn.textContent = '⏸ បិទភ្លេង';
+        } else {
+          bgMusic.pause();
+          isPlayingMusic = false;
+          musicBtn.textContent = '🎵 ចម្រៀង';
+        }
+      } catch (err) {
+        musicBtn.textContent = '⚠️ រកភ្លេងមិនឃើញ';
+      }
+    });
+  </script>
+
+</body>
+</html>
